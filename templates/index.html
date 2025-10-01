@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Phát hiện Tin Giả - TF-IDF + Logistic Regression</title>
+    <link rel="stylesheet" href="/static/styles.css">
+  </head>
+  <body>
+    <div class="container">
+      <h1>Phát hiện Tin Giả</h1>
+      <form action="/predict" method="POST" class="form">
+        <label for="news_text">Nhập nội dung tin (có thể kèm tiêu đề):</label>
+        <textarea id="news_text" name="news_text" rows="10" placeholder="Dán văn bản tại đây..."></textarea>
+        <button type="submit">Kiểm tra</button>
+      </form>
+
+      {% if result %}
+        <div class="result">
+          {% if result.error %}
+            <p class="error">{{ result.error }}</p>
+          {% else %}
+            <p class="label">Kết quả: <strong>{{ result.label }}</strong></p>
+            <p class="prob">Xác suất tin thật: <strong>{{ (result.prob * 100) | round(2) }}%</strong></p>
+            <details>
+              <summary>Xem văn bản đã kiểm tra</summary>
+              <pre>{{ result.text }}</pre>
+            </details>
+          {% endif %}
+        </div>
+      {% endif %}
+
+      <footer>
+        <p>Model: TF-IDF + Logistic Regression | Flask UI</p>
+      </footer>
+    </div>
+  </body>
+</html>
